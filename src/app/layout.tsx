@@ -30,7 +30,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://shahriarmimon.vercel.app"),
+  metadataBase: new URL("https://shahriarmimon-ten.vercel.app"),
   title: {
     default: `${SITE_CONFIG.fullName} | Academic Portfolio`,
     template: `%s | ${SITE_CONFIG.fullName}`,
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     type: "profile",
     title: `${SITE_CONFIG.fullName} | Academic Portfolio`,
     description: SITE_CONFIG.tagline,
-    url: "https://shahriarmimon.vercel.app",
+    url: "https://shahriarmimon-ten.vercel.app",
     images: [
       {
         url: "/images/profile.png",
@@ -80,8 +80,8 @@ const personJsonLd = {
   "@type": "Person",
   name: SITE_CONFIG.fullName,
   alternateName: SITE_CONFIG.alternateNames,
-  url: "https://shahriarmimon.vercel.app/",
-  image: "https://shahriarmimon.vercel.app/images/profile.png",
+  url: "https://shahriarmimon-ten.vercel.app/",
+  image: "https://shahriarmimon-ten.vercel.app/images/profile.png",
   email: `mailto:${SITE_CONFIG.email}`,
   jobTitle: "Agricultural & Plant Biophysics Researcher",
   alumniOf: {

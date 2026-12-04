@@ -12,8 +12,8 @@ backend:
     uploadMedia: "Blog: upload \"{{path}}\""
     deleteMedia: "Blog: delete \"{{path}}\""
 
-site_url: https://shahriarmimon.vercel.app
-display_url: https://shahriarmimon.vercel.app/blog
+site_url: https://shahriarmimon-ten.vercel.app
+display_url: https://shahriarmimon-ten.vercel.app/blog
 logo_url: /favicon.svg
 
 media_folder: public/images/blog
