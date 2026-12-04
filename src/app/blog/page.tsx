@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { getAllPosts, getCategories } from "@/lib/blog";
 import { BlogList } from "@/components/BlogList";
 
@@ -19,15 +18,7 @@ export default function BlogPage() {
         Blog
       </h1>
 
-      <Suspense
-        fallback={
-          <div className="rounded-xl border border-[#DFE6E1] bg-white p-6 text-sm text-[#5C6F66]">
-            Loading posts...
-          </div>
-        }
-      >
-        <BlogList posts={posts} categories={categories} />
-      </Suspense>
+      <BlogList posts={posts} categories={categories} />
     </div>
   );
 }

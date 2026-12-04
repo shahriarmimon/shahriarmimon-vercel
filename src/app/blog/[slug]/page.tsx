@@ -8,6 +8,7 @@ import {
   getPostBySlug,
   slugifyCategory,
 } from "@/lib/blog";
+import { SharePostButton } from "@/components/SharePostButton";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -48,13 +49,17 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <article>
-      <Link
-        href="/blog"
-        className="mb-7 inline-flex items-center gap-1.5 text-[0.88rem] font-medium text-[#5C6F66] transition-colors hover:text-[#10211A] hover:no-underline"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        <span>Back to all posts</span>
-      </Link>
+      <div className="mb-7 flex flex-wrap items-center justify-between gap-3">
+        <Link
+          href="/blog"
+          className="inline-flex items-center gap-1.5 text-[0.88rem] font-medium text-[#5C6F66] transition-colors hover:text-[#10211A] hover:no-underline"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          <span>Back to all posts</span>
+        </Link>
+
+        <SharePostButton />
+      </div>
 
       <header className="mb-8 border-b border-[#DFE6E1] pb-6">
         <div className="mb-3 flex flex-wrap items-center gap-2.5 text-[0.82rem] text-[#5C6F66]">

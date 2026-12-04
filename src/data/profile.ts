@@ -162,6 +162,69 @@ export const ORGANIZATIONS = [
   },
 ];
 
+export interface SkillGroup {
+  id: "computational" | "wetlab" | "data" | "leadership";
+  label: string;
+  summary: string;
+  skills: string[];
+}
+
+export const SKILLS_GROUPS: SkillGroup[] = [
+  {
+    id: "computational",
+    label: "Computational Biophysics",
+    summary:
+      "In silico modeling of stress-responsive proteins, small-molecule interactions, and pharmacokinetic filtering.",
+    skills: [
+      "LLPS & Stress Granule Modeling",
+      "IDR Sequence & Propensity Analysis",
+      "Molecular Docking",
+      "Molecular Dynamics (MD) Simulations",
+      "ADMET Pharmacokinetics",
+      "Kinase Inhibition Screening",
+    ],
+  },
+  {
+    id: "wetlab",
+    label: "Wet Lab & Phenomics",
+    summary:
+      "Hands-on biochemical profiling and postharvest durability evaluation across multi-generational breeding populations.",
+    skills: [
+      "Lycopene Assay",
+      "Vitamin C Assay",
+      "Total Soluble Solids (°Brix)",
+      "Ambient Postharvest Decay Kinetics",
+      "Pedigree Line Evaluation (P -> F4)",
+      "Floral Biodiversity Assessment",
+    ],
+  },
+  {
+    id: "data",
+    label: "Data & Modeling",
+    summary:
+      "Quantitative modeling of trait trade-offs, cross-species comparative analysis, and literature synthesis.",
+    skills: [
+      "Machine Learning Trait Analysis",
+      "Physiological Trade-off Modeling",
+      "Cross-Species Crop Proteomics",
+      "Pedigree Data Curation (460+ Records)",
+      "Evidence & Rhizosphere Risk Synthesis",
+    ],
+  },
+  {
+    id: "leadership",
+    label: "Scientific Leadership",
+    summary:
+      "Academic seminar organization, multi-chapter coordination, and interdisciplinary student outreach.",
+    skills: [
+      "Executive Chapter Operations (400+ Members)",
+      "National Quality Board Coordination (16 Chapters)",
+      "Technical Seminars & Student Outreach",
+      "Peer-Reviewed Scientific Writing",
+    ],
+  },
+];
+
 export interface TextRun {
   text: string;
   italic?: boolean;
@@ -169,14 +232,21 @@ export interface TextRun {
 }
 
 export interface ProjectItem {
+  id: string;
+  status: "active" | "completed";
   titleRuns: TextRun[];
   period: string;
   subtitle: string;
   descriptionRuns: TextRun[];
+  methods: string[];
+  organisms: string[];
+  highlights: string[];
 }
 
 export const ACTIVE_PROJECTS: ProjectItem[] = [
   {
+    id: "plant-stress-granules-llps",
+    status: "active",
     titleRuns: [
       { text: "Plant Stress Granules & Biomolecular Condensates (LLPS)" },
     ],
@@ -195,8 +265,20 @@ export const ACTIVE_PROJECTS: ProjectItem[] = [
         text: "). Investigating how environmental shocks (heat, drought, cold, salinity, and cytoplasmic acidification) trigger liquid-liquid phase separation (LLPS) to assemble stress granules as rapid cellular defense switches.",
       },
     ],
+    methods: [
+      "LLPS Phase-Behavior Modeling",
+      "Comparative Crop Proteomics",
+      "RNA-Binding Protein Profiling",
+    ],
+    organisms: ["Arabidopsis thaliana", "Oryza sativa", "Glycine max"],
+    highlights: [
+      "Examines rapid phase-separation switches across heat, drought, cold, salinity, and cytoplasmic acidification.",
+      "Compares orthologous stress-responsive RNA-binding proteins from model and staple crop species.",
+    ],
   },
   {
+    id: "plant-metabolites-egfr-gbm",
+    status: "active",
     titleRuns: [
       {
         text: "Identification of Plant Secondary Metabolites for EGFR Inhibition in Glioblastoma (GBM)",
@@ -209,20 +291,34 @@ export const ACTIVE_PROJECTS: ProjectItem[] = [
         text: "Screening plant-derived bioactive secondary metabolites to identify novel epidermal growth factor receptor (EGFR) kinase inhibitors for glioblastoma multiforme (GBM) using molecular docking and molecular dynamics (MD) simulations.",
       },
     ],
+    methods: [
+      "Virtual Phytochemical Screening",
+      "Molecular Docking",
+      "Molecular Dynamics (MD) Simulations",
+    ],
+    organisms: ["Medicinal Plant Metabolites", "Human EGFR Kinase"],
+    highlights: [
+      "Targets epidermal growth factor receptor (EGFR) kinase domains relevant to glioblastoma multiforme (GBM).",
+      "Evaluates structural binding stability through docking followed by MD simulations.",
+    ],
   },
 ];
 
 export interface PublicationItem {
+  id: string;
   venue: string;
   year: string;
   titleRuns: TextRun[];
   authors: TextRun[];
   doiUrl: string;
   doiLabel: string;
+  apaCitation: string;
+  bibtex: string;
 }
 
 export const PUBLICATIONS: PublicationItem[] = [
   {
+    id: "plos-one-2026-adenium",
     venue: "PLoS ONE",
     year: "2026",
     titleRuns: [
@@ -241,8 +337,18 @@ export const PUBLICATIONS: PublicationItem[] = [
     ],
     doiUrl: "https://doi.org/10.1371/journal.pone.0357096",
     doiLabel: "10.1371/journal.pone.0357096",
+    apaCitation:
+      "Rahman, M. N., Hossin, A. Y., Talukder, S. M. I., Siddika, M. S., Harun-Ur-Rashid, M., Parveen, S., Islam, M. R., Hossain, M. Y., Ahmed, M., Dyuti, B. C., Tabassum, Z., & Kumer, A. (2026). Computational identification and evaluation of Adenium obesum phytochemicals as potential EGFR inhibitors for targeted therapy against non-small-cell lung cancer. PLoS ONE. https://doi.org/10.1371/journal.pone.0357096",
+    bibtex: `@article{rahman2026adenium,
+  title={Computational identification and evaluation of Adenium obesum phytochemicals as potential EGFR inhibitors for targeted therapy against non-small-cell lung cancer},
+  author={Rahman, M. N. and Hossin, A. Y. and Talukder, Shahriar Mannan Imon and Siddika, M. S. and Harun-Ur-Rashid, M. and Parveen, S. and Islam, M. R. and Hossain, M. Y. and Ahmed, M. and Dyuti, B. C. and Tabassum, Z. and Kumer, A.},
+  journal={PLoS ONE},
+  year={2026},
+  doi={10.1371/journal.pone.0357096}
+}`,
   },
   {
+    id: "jcleanwas-2026-microplastics",
     venue: "Journal Clean WAS",
     year: "2026",
     titleRuns: [
@@ -257,8 +363,18 @@ export const PUBLICATIONS: PublicationItem[] = [
     ],
     doiUrl: "https://doi.org/10.26480/jcleanwas.01.2026.09.15",
     doiLabel: "10.26480/jcleanwas.01.2026.09.15",
+    apaCitation:
+      "Bala, S. K., Mahmud, M. N., Talukder, S. M. I., & Noboni, J. Z. (2026). Microplastics in agricultural soils: Emerging threats to crop safety and food security. Journal Clean WAS. https://doi.org/10.26480/jcleanwas.01.2026.09.15",
+    bibtex: `@article{bala2026microplastics,
+  title={Microplastics in agricultural soils: Emerging threats to crop safety and food security},
+  author={Bala, S. K. and Mahmud, M. N. and Talukder, Shahriar Mannan Imon and Noboni, J. Z.},
+  journal={Journal Clean WAS},
+  year={2026},
+  doi={10.26480/jcleanwas.01.2026.09.15}
+}`,
   },
   {
+    id: "ecology-journal-2024-bhawal",
     venue: "Ecology Journal",
     year: "2024",
     titleRuns: [
@@ -271,11 +387,22 @@ export const PUBLICATIONS: PublicationItem[] = [
     ],
     doiUrl: "https://doi.org/10.59619/ej.6.2.14",
     doiLabel: "10.59619/ej.6.2.14",
+    apaCitation:
+      "Bala, S. K., Talukder, S. M. I., & Karim, M. A. (2024). Dynamics and threats to floral diversity in Bhawal National Park. Ecology Journal. https://doi.org/10.59619/ej.6.2.14",
+    bibtex: `@article{bala2024bhawal,
+  title={Dynamics and threats to floral diversity in Bhawal National Park},
+  author={Bala, S. K. and Talukder, Shahriar Mannan Imon and Karim, M. A.},
+  journal={Ecology Journal},
+  year={2024},
+  doi={10.59619/ej.6.2.14}
+}`,
   },
 ];
 
 export const PREVIOUS_PROJECTS: ProjectItem[] = [
   {
+    id: "tomato-pedigree-phenomics",
+    status: "completed",
     titleRuns: [
       { text: "Tomato Pedigree Phenomics & Postharvest Durability" },
     ],
@@ -290,8 +417,20 @@ export const PREVIOUS_PROJECTS: ProjectItem[] = [
         text: "). Conducted laboratory assays for lycopene, vitamin C, total soluble solids (°Brix), and ambient postharvest decay kinetics alongside machine learning analysis to identify resilient, high-quality breeding lines.",
       },
     ],
+    methods: [
+      "Biochemical Assays (Lycopene, Vitamin C, °Brix)",
+      "Postharvest Decay Kinetics",
+      "Machine Learning Analysis",
+    ],
+    organisms: ["Solanum lycopersicum"],
+    highlights: [
+      "463 pedigree observations spanning five filial cohorts (P -> F4).",
+      "Modeled physiological trade-offs between fruit expansion, nutrient retention, and ambient shelf life.",
+    ],
   },
   {
+    id: "brassica-juncea-kinase-inhibition",
+    status: "completed",
     titleRuns: [
       { text: "Dual-Target Kinase Inhibition by " },
       { text: "Brassica juncea", italic: true },
@@ -308,8 +447,20 @@ export const PREVIOUS_PROJECTS: ProjectItem[] = [
         text: ") against PARP1 and CK2α regulatory kinases using molecular docking and explicit-solvent molecular dynamics simulations.",
       },
     ],
+    methods: [
+      "Molecular Docking",
+      "Explicit-Solvent MD Simulations",
+      "Dual-Target Screening",
+    ],
+    organisms: ["Brassica juncea"],
+    highlights: [
+      "Evaluated secondary metabolites against both PARP1 and CK2α regulatory kinases.",
+      "Validated complex stability in explicit-solvent molecular dynamics runs.",
+    ],
   },
   {
+    id: "adenium-obesum-egfr",
+    status: "completed",
     titleRuns: [
       { text: "Adenium obesum", italic: true },
       { text: " Phytochemicals as EGFR Inhibitors" },
@@ -325,8 +476,20 @@ export const PREVIOUS_PROJECTS: ProjectItem[] = [
         text: " against EGFR kinase domains through molecular docking, ADMET pharmacokinetics, and molecular dynamics simulations.",
       },
     ],
+    methods: [
+      "Molecular Docking",
+      "ADMET Pharmacokinetics",
+      "MD Simulations",
+    ],
+    organisms: ["Adenium obesum"],
+    highlights: [
+      "Assessed candidate phytochemicals across binding affinity and drug-likeness (ADMET) filters.",
+      "Contributed to peer-reviewed publication in PLoS ONE (2026).",
+    ],
   },
   {
+    id: "microplastics-agricultural-soils",
+    status: "completed",
     titleRuns: [
       { text: "Microplastics in Agricultural Soils & Crop Safety" },
     ],
@@ -336,6 +499,16 @@ export const PREVIOUS_PROJECTS: ProjectItem[] = [
       {
         text: "Synthesized evidence on microplastic contamination pathways in agricultural soils, evaluating physical barriers in crop root zones, impacts on rhizosphere microbiomes, and risks to sustainable food security.",
       },
+    ],
+    methods: [
+      "Systematic Literature Synthesis",
+      "Rhizosphere Impact Analysis",
+      "Food Security Risk Review",
+    ],
+    organisms: ["Crop Root Zones", "Rhizosphere Microbiomes"],
+    highlights: [
+      "Mapped contamination pathways, physical root-zone barriers, and soil microbiome disruptions.",
+      "Published in Journal Clean WAS (2026).",
     ],
   },
 ];
