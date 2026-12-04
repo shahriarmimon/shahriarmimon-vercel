@@ -5,7 +5,7 @@ import { Check, Copy } from "lucide-react";
 
 interface CopyEmailButtonProps {
   email: string;
-  variant?: "pill" | "button";
+  variant?: "pill" | "button" | "dark";
   className?: string;
 }
 
@@ -26,13 +26,37 @@ export function CopyEmailButton({
     }
   };
 
+  if (variant === "dark") {
+    return (
+      <button
+        type="button"
+        onClick={handleCopy}
+        aria-label="Copy email address"
+        title="Copy email to clipboard"
+        className={`inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-[0.82rem] font-medium text-white backdrop-blur-sm transition-all hover:border-[#34D399]/60 hover:bg-white/15 ${className}`}
+      >
+        {copied ? (
+          <>
+            <Check className="h-3.5 w-3.5 text-[#34D399]" />
+            <span className="text-[#34D399]">Copied</span>
+          </>
+        ) : (
+          <>
+            <Copy className="h-3.5 w-3.5 text-[#34D399]" />
+            <span>Copy Email</span>
+          </>
+        )}
+      </button>
+    );
+  }
+
   if (variant === "button") {
     return (
       <button
         type="button"
         onClick={handleCopy}
         aria-label="Copy email address"
-        className={`inline-flex items-center gap-1.5 rounded-md border border-[#DFE6E1] bg-[#FAFBF9] px-3 py-1.5 text-[0.82rem] font-medium text-[#34453E] transition-colors hover:border-[#166534]/45 hover:bg-[#F1F5F2] hover:text-[#10211A] ${className}`}
+        className={`inline-flex items-center gap-1.5 rounded-lg border border-[#DCE4DF] bg-[#F4F7F5] px-3 py-1.5 text-[0.82rem] font-medium text-[#30433B] transition-colors hover:border-[#166534]/45 hover:bg-[#E9F0EC] hover:text-[#0A1A14] ${className}`}
       >
         {copied ? (
           <>
@@ -55,7 +79,7 @@ export function CopyEmailButton({
       onClick={handleCopy}
       aria-label="Copy email address"
       title="Copy email to clipboard"
-      className={`inline-flex items-center gap-1.5 rounded-full border border-[#DFE6E1] bg-[#F1F5F2]/90 px-3 py-1.5 text-[0.8rem] font-medium text-[#34453E] transition-all hover:border-[#166534]/45 hover:bg-[#E7EEE9] hover:text-[#10211A] ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border border-[#DCE4DF] bg-[#E9F0EC] px-3 py-1.5 text-[0.8rem] font-medium text-[#30433B] transition-all hover:border-[#166534]/45 hover:bg-[#DCE7E1] hover:text-[#0A1A14] ${className}`}
     >
       {copied ? (
         <>

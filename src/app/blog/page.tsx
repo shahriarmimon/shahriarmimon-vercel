@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getAllPosts, getCategories } from "@/lib/blog";
 import { BlogList } from "@/components/BlogList";
+import { PageBanner } from "@/components/PageBanner";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -14,11 +15,15 @@ export default function BlogPage() {
 
   return (
     <div>
-      <h1 className="mb-8 border-b border-[#DFE6E1] pb-4 font-serif text-[2rem] font-semibold tracking-[-0.02em] text-[#10211A]">
-        Blog
-      </h1>
+      <PageBanner
+        eyebrow="Writing & Lab Notes"
+        title="Blog"
+        subtitle="Essays on plant stress biophysics, biomolecular condensates, and crop genetics."
+      />
 
-      <BlogList posts={posts} categories={categories} />
+      <div className="mx-auto w-full max-w-[1160px] px-5 py-12 sm:py-14 md:px-8">
+        <BlogList posts={posts} categories={categories} />
+      </div>
     </div>
   );
 }

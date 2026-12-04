@@ -11,6 +11,7 @@ import {
   type SkillGroup,
 } from "@/data/profile";
 import { Reveal } from "@/components/Reveal";
+import { SpotlightCard } from "@/components/SpotlightCard";
 
 type ToolkitFilter = "all" | SkillGroup["id"];
 
@@ -23,16 +24,16 @@ export function AboutInteractive() {
       : SKILLS_GROUPS.filter((g) => g.id === activeGroup);
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-14">
       {/* Interactive Technical Toolkit */}
       <Reveal>
-        <section className="rounded-2xl border border-[#DFE6E1] bg-white p-5 sm:p-6">
-          <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+        <section className="rounded-2xl border border-[#DCE4DF] bg-white p-6 shadow-[0_4px_18px_rgba(10,26,20,0.04)] sm:p-8">
+          <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
-              <div className="font-mono text-[0.7rem] font-semibold tracking-wider text-[#166534] uppercase">
+              <div className="font-mono text-[0.72rem] font-semibold tracking-wider text-[#166534] uppercase">
                 Capabilities
               </div>
-              <h2 className="font-serif text-[1.35rem] font-semibold text-[#10211A]">
+              <h2 className="font-serif text-[1.6rem] font-medium text-[#0A1A14]">
                 Research &amp; Technical Toolkit
               </h2>
             </div>
@@ -59,10 +60,10 @@ export function AboutInteractive() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActiveGroup(tab.id)}
-                    className={`relative rounded-full border px-3 py-1 text-[0.78rem] font-medium transition-colors ${
+                    className={`relative rounded-full border px-3.5 py-1.5 text-[0.8rem] font-medium transition-colors ${
                       active
-                        ? "border-[#10211A] text-white"
-                        : "border-[#DFE6E1] bg-[#FAFBF9] text-[#5C6F66] hover:border-[#166534]/40 hover:text-[#10211A]"
+                        ? "border-[#091511] text-white"
+                        : "border-[#DCE4DF] bg-[#F4F7F5] text-[#4B5E56] hover:border-[#166534]/40 hover:text-[#0A1A14]"
                     }`}
                   >
                     {active && (
@@ -73,7 +74,7 @@ export function AboutInteractive() {
                           stiffness: 400,
                           damping: 32,
                         }}
-                        className="absolute inset-0 rounded-full bg-[#10211A]"
+                        className="absolute inset-0 rounded-full bg-[#091511]"
                       />
                     )}
                     <span className="relative z-10">{tab.label}</span>
@@ -90,24 +91,31 @@ export function AboutInteractive() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.18 }}
-              className="grid grid-cols-1 gap-4 sm:grid-cols-2"
+              className="grid grid-cols-1 gap-4 md:grid-cols-2"
             >
-              {visibleGroups.map((group) => (
+              {visibleGroups.map((group, idx) => (
                 <div
                   key={group.id}
-                  className="rounded-xl border border-[#DFE6E1] bg-[#FAFBF9] p-4"
+                  className="rounded-xl border border-[#DCE4DF] bg-[#F4F7F5]/75 p-5"
                 >
-                  <h3 className="mb-1 text-[0.95rem] font-semibold text-[#10211A]">
-                    {group.label}
-                  </h3>
-                  <p className="mb-3 text-[0.83rem] leading-relaxed text-[#5C6F66]">
+                  <div className="mb-1.5 flex items-center gap-2">
+                    <span
+                      className={`h-2 w-2 rounded-full ${
+                        idx % 2 === 0 ? "bg-[#166534]" : "bg-[#2563EB]"
+                      }`}
+                    />
+                    <h3 className="text-[1rem] font-semibold text-[#0A1A14]">
+                      {group.label}
+                    </h3>
+                  </div>
+                  <p className="mb-3.5 text-[0.86rem] leading-relaxed text-[#4B5E56]">
                     {group.summary}
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {group.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="rounded-md border border-[#DFE6E1] bg-white px-2.5 py-0.5 font-mono text-[0.72rem] text-[#34453E]"
+                        className="rounded-md border border-[#DCE4DF] bg-white px-2.5 py-1 font-mono text-[0.74rem] text-[#30433B]"
                       >
                         {skill}
                       </span>
@@ -120,114 +128,122 @@ export function AboutInteractive() {
         </section>
       </Reveal>
 
-      {/* Section 1: Education */}
-      <Reveal>
-        <section>
-          <h2 className="mb-4 font-serif text-[1.38rem] font-semibold text-[#10211A]">
-            Education
-          </h2>
-          <div className="relative border-l border-[#DFE6E1] pl-5 sm:pl-7">
-            {EDUCATION.map((edu) => (
-              <div key={edu.degree} className="relative pb-2">
-                <span
-                  aria-hidden="true"
-                  className="absolute top-6 -left-[25px] h-2.5 w-2.5 rounded-full border-2 border-[#166534] bg-[#FAFBF9] sm:-left-[33px]"
-                />
-                <div className="flex items-start gap-4 rounded-xl border border-[#DFE6E1] bg-white p-5">
-                  <div className="mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#DFE6E1] bg-white p-1.5">
-                    <Image
-                      src={edu.logo}
-                      alt={edu.logoAlt}
-                      width={44}
-                      height={44}
-                      className="h-full w-full object-contain"
-                    />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline sm:gap-4">
-                      <h3 className="text-[1.06rem] font-semibold text-[#10211A]">
-                        {edu.degree}
-                      </h3>
-                      <span className="shrink-0 font-mono text-[0.82rem] text-[#5C6F66]">
+      {/* Education + Research Experience Side-by-Side on Wide Screens */}
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <Reveal className="lg:col-span-5">
+          <section>
+            <div className="mb-1 font-mono text-[0.7rem] font-semibold tracking-wider text-[#166534] uppercase">
+              Degree
+            </div>
+            <h2 className="mb-4 font-serif text-[1.5rem] font-medium text-[#0A1A14]">
+              Education
+            </h2>
+            <div className="space-y-4">
+              {EDUCATION.map((edu) => (
+                <SpotlightCard
+                  key={edu.degree}
+                  accent="emerald"
+                  className="p-6"
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="mt-0.5 flex h-13 w-13 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#DCE4DF] bg-white p-1.5">
+                      <Image
+                        src={edu.logo}
+                        alt={edu.logoAlt}
+                        width={46}
+                        height={46}
+                        className="h-full w-full object-contain"
+                      />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <span className="inline-block rounded-full bg-[#ECFDF5] px-2.5 py-0.5 font-mono text-[0.74rem] font-semibold text-[#166534]">
                         {edu.period}
                       </span>
-                    </div>
-                    <div className="mt-0.5 text-[0.94rem] font-medium text-[#34453E]">
-                      {edu.institution} &middot; {edu.location}
-                    </div>
-                    <div className="mt-2.5 flex flex-wrap gap-2">
-                      {edu.details.map((detail) => (
-                        <span
-                          key={detail}
-                          className="rounded-md border border-[#DFE6E1] bg-[#FAFBF9] px-2.5 py-0.5 font-mono text-[0.78rem] text-[#34453E]"
-                        >
-                          {detail}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      </Reveal>
-
-      {/* Section 2: Research Experience */}
-      <Reveal>
-        <section>
-          <h2 className="mb-4 font-serif text-[1.38rem] font-semibold text-[#10211A]">
-            Research Experience
-          </h2>
-          <div className="relative border-l border-[#DFE6E1] pl-5 sm:pl-7">
-            {RESEARCH_EXPERIENCE.map((exp) => (
-              <div key={exp.role} className="relative pb-2">
-                <span
-                  aria-hidden="true"
-                  className="absolute top-6 -left-[25px] h-2.5 w-2.5 rounded-full border-2 border-[#1D4ED8] bg-[#FAFBF9] sm:-left-[33px]"
-                />
-                <div className="flex items-start gap-4 rounded-xl border border-[#DFE6E1] bg-white p-5">
-                  <div className="mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#DFE6E1] bg-white p-1.5">
-                    <Image
-                      src={exp.logo}
-                      alt={exp.logoAlt}
-                      width={44}
-                      height={44}
-                      className="h-full w-full object-contain"
-                    />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline sm:gap-4">
-                      <h3 className="text-[1.06rem] font-semibold text-[#10211A]">
-                        {exp.role}
+                      <h3 className="mt-2 text-[1.08rem] leading-snug font-semibold text-[#0A1A14]">
+                        {edu.degree}
                       </h3>
-                      <span className="shrink-0 font-mono text-[0.82rem] text-[#5C6F66]">
-                        {exp.period}
-                      </span>
+                      <div className="mt-1 text-[0.92rem] font-medium text-[#30433B]">
+                        {edu.institution} &middot; {edu.location}
+                      </div>
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {edu.details.map((detail) => (
+                          <span
+                            key={detail}
+                            className="rounded-md border border-[#DCE4DF] bg-[#F4F7F5] px-2.5 py-0.5 font-mono text-[0.76rem] text-[#30433B]"
+                          >
+                            {detail}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                    <div className="mt-0.5 mb-2.5 text-[0.94rem] font-medium text-[#34453E]">
-                      {exp.department} &middot; {exp.institution}
-                    </div>
-                    <ul className="list-disc space-y-1.5 pl-5 text-[0.94rem] leading-relaxed text-[#34453E]">
-                      {exp.bullets.map((bullet, idx) => (
-                        <li key={idx}>{bullet}</li>
-                      ))}
-                    </ul>
                   </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      </Reveal>
+                </SpotlightCard>
+              ))}
+            </div>
+          </section>
+        </Reveal>
 
-      {/* Section 3: Clubs & Organizations */}
+        <Reveal delay={0.05} className="lg:col-span-7">
+          <section>
+            <div className="mb-1 font-mono text-[0.7rem] font-semibold tracking-wider text-[#1D4ED8] uppercase">
+              Appointment
+            </div>
+            <h2 className="mb-4 font-serif text-[1.5rem] font-medium text-[#0A1A14]">
+              Research Experience
+            </h2>
+            <div className="space-y-4">
+              {RESEARCH_EXPERIENCE.map((exp) => (
+                <SpotlightCard
+                  key={exp.role}
+                  accent="cobalt"
+                  className="p-6"
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="mt-0.5 flex h-13 w-13 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#DCE4DF] bg-white p-1.5">
+                      <Image
+                        src={exp.logo}
+                        alt={exp.logoAlt}
+                        width={46}
+                        height={46}
+                        className="h-full w-full object-contain"
+                      />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline sm:gap-4">
+                        <h3 className="text-[1.08rem] font-semibold text-[#0A1A14]">
+                          {exp.role}
+                        </h3>
+                        <span className="shrink-0 font-mono text-[0.78rem] font-medium text-[#1D4ED8]">
+                          {exp.period}
+                        </span>
+                      </div>
+                      <div className="mt-0.5 mb-3 text-[0.94rem] font-medium text-[#30433B]">
+                        {exp.department} &middot; {exp.institution}
+                      </div>
+                      <ul className="list-disc space-y-2 pl-5 text-[0.93rem] leading-relaxed text-[#4B5E56]">
+                        {exp.bullets.map((bullet, idx) => (
+                          <li key={idx}>{bullet}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </SpotlightCard>
+              ))}
+            </div>
+          </section>
+        </Reveal>
+      </div>
+
+      {/* Clubs & Organizations Timeline */}
       <Reveal>
         <section>
-          <h2 className="mb-4 font-serif text-[1.38rem] font-semibold text-[#10211A]">
+          <div className="mb-1 font-mono text-[0.7rem] font-semibold tracking-wider text-[#166534] uppercase">
+            Service &amp; Leadership
+          </div>
+          <h2 className="mb-5 font-serif text-[1.5rem] font-medium text-[#0A1A14]">
             Clubs &amp; Organizations
           </h2>
-          <div className="relative space-y-4 border-l border-[#DFE6E1] pl-5 sm:pl-7">
+          <div className="relative space-y-4 border-l-2 border-[#DCE4DF] pl-5 sm:pl-7">
             {ORGANIZATIONS.map((org) => (
               <div
                 key={`${org.role}-${org.organization}`}
@@ -235,37 +251,39 @@ export function AboutInteractive() {
               >
                 <span
                   aria-hidden="true"
-                  className="absolute top-6 -left-[25px] h-2.5 w-2.5 rounded-full border-2 border-[#166534] bg-[#FAFBF9] sm:-left-[33px]"
+                  className="absolute top-6 -left-[26px] h-3 w-3 rounded-full border-2 border-[#166534] bg-[#F4F7F5] sm:-left-[35px]"
                 />
-                <div className="flex items-start gap-4 rounded-xl border border-[#DFE6E1] bg-white p-5 transition-colors hover:border-[#166534]/35">
-                  <div className="mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#DFE6E1] bg-white p-1.5">
-                    <Image
-                      src={org.logo}
-                      alt={org.logoAlt}
-                      width={44}
-                      height={44}
-                      className="h-full w-full object-contain"
-                    />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline sm:gap-4">
-                      <h3 className="text-[1.06rem] font-semibold text-[#10211A]">
-                        {org.role}
-                      </h3>
-                      <span className="shrink-0 font-mono text-[0.82rem] text-[#5C6F66]">
-                        {org.period}
-                      </span>
+                <SpotlightCard accent="emerald" className="p-5 sm:p-6">
+                  <div className="flex items-start gap-4">
+                    <div className="mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#DCE4DF] bg-white p-1.5">
+                      <Image
+                        src={org.logo}
+                        alt={org.logoAlt}
+                        width={44}
+                        height={44}
+                        className="h-full w-full object-contain"
+                      />
                     </div>
-                    <div className="mt-0.5 mb-2.5 text-[0.94rem] font-medium text-[#34453E]">
-                      {org.organization}
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline sm:gap-4">
+                        <h3 className="text-[1.06rem] font-semibold text-[#0A1A14]">
+                          {org.role}
+                        </h3>
+                        <span className="shrink-0 font-mono text-[0.8rem] text-[#4B5E56]">
+                          {org.period}
+                        </span>
+                      </div>
+                      <div className="mt-0.5 mb-2.5 text-[0.94rem] font-medium text-[#30433B]">
+                        {org.organization}
+                      </div>
+                      <ul className="list-disc space-y-1.5 pl-5 text-[0.93rem] leading-relaxed text-[#4B5E56]">
+                        {org.bullets.map((bullet, idx) => (
+                          <li key={idx}>{bullet}</li>
+                        ))}
+                      </ul>
                     </div>
-                    <ul className="list-disc space-y-1.5 pl-5 text-[0.94rem] leading-relaxed text-[#34453E]">
-                      {org.bullets.map((bullet, idx) => (
-                        <li key={idx}>{bullet}</li>
-                      ))}
-                    </ul>
                   </div>
-                </div>
+                </SpotlightCard>
               </div>
             ))}
           </div>

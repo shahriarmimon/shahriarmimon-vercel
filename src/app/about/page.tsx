@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AboutInteractive } from "@/components/AboutInteractive";
+import { PageBanner } from "@/components/PageBanner";
 
 export const metadata: Metadata = {
   title: "About",
@@ -10,11 +11,15 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div>
-      <h1 className="mb-8 border-b border-[#DFE6E1] pb-4 font-serif text-[2rem] font-semibold tracking-[-0.02em] text-[#10211A]">
-        About Me
-      </h1>
+      <PageBanner
+        eyebrow="Academic Profile"
+        title="About Me"
+        subtitle="Education, laboratory research, technical capabilities, and institutional leadership."
+      />
 
-      <AboutInteractive />
+      <div className="mx-auto w-full max-w-[1160px] px-5 py-12 sm:py-14 md:px-8">
+        <AboutInteractive />
+      </div>
     </div>
   );
 }

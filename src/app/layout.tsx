@@ -12,7 +12,6 @@ import {
   SITE_CONFIG,
 } from "@/data/profile";
 import { getAllPosts } from "@/lib/blog";
-import { ScienceBackdrop } from "@/components/ScienceBackdrop";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { MotionProvider } from "@/components/MotionProvider";
@@ -117,7 +116,7 @@ function buildSearchItems(): SearchItem[] {
     {
       id: "page-about",
       title: "About Me",
-      subtitle: "Education (IUBAT), SAU internship, IEEE EMBS, IAAS Bangladesh",
+      subtitle: "Education (IUBAT), SAU internship, IEEE EMBS, IAAS Bangladesh IUBAT",
       category: "Pages",
       href: "/about",
       keywords: "toolkit skills education leadership",
@@ -243,11 +242,8 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
         <MotionProvider searchItems={searchItems}>
-          <ScienceBackdrop />
           <Navbar />
-          <main className="relative z-10 mx-auto w-full max-w-[820px] flex-1 px-5 py-10 md:px-6 md:py-14">
-            {children}
-          </main>
+          <main className="flex-1">{children}</main>
           <Footer />
         </MotionProvider>
       </body>
